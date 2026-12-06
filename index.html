@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172235">
+  <title>Everennia — Infinite Evolution</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Everennia home">
+        <span class="wordmark-mark">E</span>
+        <span>EVERENNIA<small>INFINITE EVOLUTION</small></span>
+      </a>
+      <div class="topbar-center">
+        <span id="mode-label" class="eyebrow">TRAINING GROUNDS</span>
+        <span id="biome-label" class="topbar-biome">The Beginning Fields</span>
+      </div>
+      <button id="menu-button" class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span><b>MENU</b>
+      </button>
+    </header>
+
+    <main>
+      <section id="game-frame" class="game-frame tutorial-mode" aria-label="Everennia game">
+        <div class="stage-hud">
+          <div class="hud-card health-card">
+            <div class="hud-label"><span>VITALITY</span><strong id="health-value">100 / 100</strong></div>
+            <div class="health-track"><span id="health-fill"></span></div>
+            <div class="hud-subline"><span id="entropy-label">Entropy stable</span><span id="level-label">LV 01</span></div>
+          </div>
+          <div class="hud-card biome-card">
+            <span class="hud-label">BIOME MUTATIONS</span>
+            <span id="modifier-label" class="modifier-label">Calm · Unwritten</span>
+            <span id="run-progress" class="hud-subline">A new archive begins</span>
+          </div>
+          <div class="hud-card resource-card">
+            <span class="hud-label">ARCHIVE</span>
+            <strong><span id="archive-count">0</span><small> discoveries</small></strong>
+            <span class="hud-subline">✦ <span id="shard-count">0</span> Karma Shards</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="game-canvas" aria-label="Training grounds game area"></canvas>
+          <div id="canvas-hint" class="canvas-hint" aria-live="polite"></div>
+          <div id="tutorial-guide" class="tutorial-guide" hidden></div>
+          <div id="level-up-indicator" class="level-up-indicator" hidden>EVOLUTION READY — OPEN MENU</div>
+        </div>
+
+        <div class="bottom-hud">
+          <div class="equipped-strip" aria-label="Equipped items">
+            <span class="hud-label">PRIMARY</span>
+            <div id="equipped-item" class="equipped-item"></div>
+          </div>
+          <div class="control-hint"><kbd>W A S D</kbd> move <kbd>SPACE</kbd> attack <kbd>SHIFT</kbd> dash <kbd>E</kbd> pickup</div>
+          <div class="action-dock">
+            <button id="pickup-button" class="action-button pickup-button" type="button" aria-label="Pick up nearby item"><span>✦</span><b>PICKUP</b></button>
+            <button id="dash-button" class="action-button dash-button" type="button" aria-label="Dash"><span>↗</span><b>DASH</b></button>
+            <button id="attack-button" class="action-button attack-button" type="button" aria-label="Attack"><span>⚔</span><b>ATTACK</b></button>
+          </div>
+        </div>
+      </section>
+
+      <div class="below-stage">
+        <p id="status-message" role="status" aria-live="polite">A quiet place to begin again.</p>
+        <span id="save-indicator" class="save-indicator">LOCAL ARCHIVE READY</span>
+      </div>
+    </main>
+  </div>
+
+  <aside id="menu-drawer" class="menu-drawer" aria-label="Game menu" aria-hidden="true">
+    <div class="drawer-header"><span class="eyebrow">ARCHIVE MENU</span><button id="close-menu" class="icon-button" type="button" aria-label="Close menu">×</button></div>
+    <button class="drawer-action" data-action="resume" type="button"><span>01</span> Resume</button>
+    <button class="drawer-action" data-action="hub" type="button"><span>02</span> Hub View</button>
+    <button class="drawer-action" data-action="ledger" type="button"><span>03</span> Entropy Ledger</button>
+    <button class="drawer-action" data-action="craft" type="button"><span>04</span> Crafting</button>
+    <button class="drawer-action" data-action="attunement" type="button"><span>05</span> Attunement</button>
+    <button class="drawer-action" data-action="export" type="button"><span>06</span> Export Save</button>
+    <button class="drawer-action" data-action="import" type="button"><span>07</span> Import Save</button>
+    <button class="drawer-action" data-action="settings" type="button"><span>08</span> Settings</button>
+    <button class="drawer-action" data-action="help" type="button"><span>09</span> Help & checklist</button>
+    <div class="drawer-footer">PROGRESS IS NEVER LOST</div>
+  </aside>
+  <div id="drawer-scrim" class="drawer-scrim" hidden></div>
+
+  <section id="panel" class="panel-backdrop" hidden aria-modal="true" role="dialog" aria-labelledby="panel-title">
+    <div class="panel-card">
+      <header class="panel-header">
+        <div><span id="panel-kicker" class="eyebrow">EVERENNIA</span><h1 id="panel-title"></h1></div>
+        <button id="panel-close" class="icon-button" type="button" aria-label="Close panel">×</button>
+      </header>
+      <div id="panel-content" class="panel-content"></div>
+    </div>
+  </section>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <div id="vfx-announcer" class="sr-only" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
